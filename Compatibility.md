@@ -20,4 +20,4 @@ Server-backed actions follow server permissions and configuration. A client cann
 
 JEI supports recipe autofill; it is not needed for recipe ordering. Simple Storage Network provides Warehouse inventory access and needs its own dependencies. MineColonies Compatibility and Tweaks are not required.
 
-Full dedicated SSN gameplay, two-player interaction and long-running populated-colony behavior have not all been tested. See [Known Issues](Known-Issues).
+See [Known Issues](Known-Issues) for testing limits and troubleshooting.

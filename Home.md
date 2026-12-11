@@ -1,7 +1,7 @@
 Polished MineColonies is an unofficial MineColonies addon that makes it easier to manage your colony and its citizens.
 
 - [Features](Features): what each improvement does and where to find it.
-- [Installation](Installation): required mods, optional integrations and upgrades.
+- [Installation](Installation): required mods, optional integrations and [updates](Installation#updating).
 - [Configuration](Configuration): feature switches, server authority and safe changes.
 - [Compatibility](Compatibility): installation profiles and tested version boundaries.
 - [FAQ](FAQ): common questions about recipes, research, history and settings.

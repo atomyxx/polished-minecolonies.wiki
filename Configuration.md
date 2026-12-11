@@ -12,33 +12,6 @@ Use **Mods → Polished MineColonies → Config** for the exposed feature checkb
 
 Server settings apply to all players in that world and take priority over clients. Hiding a client interface does not disable its server behavior. Some server settings are available only in the file.
 
-Feature keys remain under `[blocks]` for compatibility even though the screen no longer shows block numbers.
-
-Recipe autofill (`recipeTeaching`) and recipe ordering (`recipeReorder`) have separate client switches. On upgrade, the new ordering switch inherits the previous combined setting unless it already has its own saved value.
-
-## Server controls
-
-| Key | Controls |
-|---|---|
-| `composterStock` | Individual composter warehouse reserves |
-| `crusherProcessing` | Allowed automatic processing and reserves |
-| `warehouseInventory` | Warehouse access through SSN |
-| `townHallOptimizer` | Job/home optimization actions |
-| `recipeReorder` | Recipe reordering service |
-| `studentProgress` | Student progress and return-to-work controls; not whether training occurs |
-| `tavernGuestSync` | Extra synchronization when guests are recruited or the guest list becomes empty |
-| `citizenHistory` | Recording citizen history |
-| `deathLocations` | Coordinates in death messages and events |
-| `colonyMapTeleport` | World-wide Colony Map 2 switch, off by default. Disabling replaces upgraded maps with ordinary Colony Maps; re-enabling does not restore them |
-| `mineGuardFireResistance` | Hot Boots extension to mine patrols |
-| `herderGatePassage` | Herder passage through workplace fence gates |
-
-The `tavernGuestSync` setting is independent of the client Guests checkbox. A visible guest list does not imply that this server synchronization feature is enabled.
-
-Colony Map 2 has no personal client override. In multiplayer the server decides for everyone. In single-player, change the world's setting through Config while that world is open; before opening a world this checkbox is unavailable. Existing saved server values are retained when updating.
-
-While disabled, Colony Map 2 cannot be crafted and JEI hides both the item and its upgrade recipe. Enabling the setting makes them available again.
-
 ## Applying changes
 
 After changing a client checkbox, press Done and reopen the affected menu. For manual TOML changes, stop the game/world/server first. External writes while running may not be detected reliably.
@@ -51,12 +24,68 @@ Operators with permission level 4 can safely apply the two stock settings while 
 /polishedminecolonies stockconfig crusherProcessing false
 ```
 
-Use `true` to re-enable a setting. The first command shows current values. Reopen building menus after changes. Other server options retain the conservative stop/edit/restart procedure unless separately verified.
+Use `true` to re-enable a setting. The first command shows current values. Reopen building menus after changes.
 
-## What disabling means
+## Client controls
 
-Saved policies and history are retained. Deliveries already in progress may finish through native handling; completed processing is not undone. Re-enabling restores saved per-item policies. Disabling history records a gap rather than inventing events from the unobserved period.
+Active switches under `[blocks]` default to `true`. If `recipeReorder` is missing, it inherits the saved value of `recipeTeaching` on upgrade. You can then change them independently.
 
-Turning off the feature does not undo job/home optimization, crafting, recruitment, research or previous teleports. Registrations remain stable while features are disabled. Removing the entire addon is not equivalent to disabling it.
+| Key | Controls | Additional requirement |
+|---|---|---|
+| `citizenMenu` | Citizen title and skill/profession tooltips | Native MineColonies data |
+| `resourceScroll` | Resource search and pinned side panel | Native resource data |
+| `recipeTeaching` | JEI output filling and brewing chain preview | JEI on client |
+| `recipeReorder` | Drag ordering of learned recipes | Server addon and server `recipeReorder` |
+| `composterMenu` | Per-item reserve fields | Server addon; `composterStock` controls the rules |
+| `crusherMenu` | Automatic processing controls | Server addon; `crusherProcessing` controls the rules |
+| `researchMenu` | University research workspace | Native research rules and permissions |
+| `warehouseInventory` | SSN warehouse tab | SSN, server addon and server `warehouseInventory` |
+| `townHallOptimizer` | Citizen optimization page | Server addon and server `townHallOptimizer` |
+| `diningMenu` | Dish recipe previews and Dining Hall shortcuts | Native recipes and menu selections |
+| `tavernGuests` | Tavern guest list | Server `tavernGuestSync` separately controls extra synchronization |
+| `students` | Training progress, hiring and return to previous workplace | Server addon and `studentProgress` |
+| `citizenHistory` | History screen | Server addon and recorded history |
+| `deathLocations` | Graveyard coordinates | Death-message changes are a separate server option |
+| `colonyMapTeleport` | Legacy client preference, ignored | Use the world/server setting instead |
+| `buildingScroll` | Buildings Info opened from the Build Tool | Key retains its historical name; no Building Scroll item is required |
+| `minimumStock` | Stack editing, item totals and personal row order | Native minimum-stock rules |
 
-Personal SSN sorting preferences and Minimum Stock display order are client settings, not colony supply priorities. The source distribution includes a full key reference and example TOML files.
+## Server feature switches
+
+All keys below are under `[blocks]` and default to `true`, except `colonyMapTeleport`, which defaults to `false`. Existing saved values are retained.
+
+| Key | Controls | What disabling preserves |
+|---|---|---|
+| `composterStock` | Individual composter reserve thresholds | Saved per-item values; marked existing requests use their saved general fallback; delivered items remain |
+| `crusherProcessing` | Allowed automatic recipes and warehouse reserves | Saved policy and inventory; native automatic processing resumes; colony orders retain native rules |
+| `warehouseInventory` | SSN rack access and equipment sorting protection | Real equipment/items remain; native sorting may move equipment into racks while disabled |
+| `townHallOptimizer` | Authorized home/job optimization actions | Assignments already made are not reversed |
+| `recipeReorder` | Addon recipe ordering service | Existing recipe order and native recipe controls |
+| `studentProgress` | Student progress snapshots | Training and native hiring/firing continue |
+| `tavernGuestSync` | Extra synchronization of removed visitors and empty guest lists | Recruitment remains; synchronization falls back to MineColonies; reopen the guest list |
+| `citizenHistory` | Citizen history recording | Existing journal data; recording gaps are marked rather than invented |
+| `deathLocations` | Coordinates in death messages/events | Existing event text is not rewritten |
+| `colonyMapTeleport` | Colony Map 2 for everyone in the world | When disabled, upgraded maps in loaded inventories become ordinary Colony Maps, retaining count and binding. Re-enabling does not reverse conversion. Registry IDs remain registered |
+| `mineGuardFireResistance` | Extend the colony's miner fire-resistance research to its mine patrol guards | Research itself is unchanged; this flag does not grant research to other colonies |
+| `herderGatePassage` | Assigned herders pass workplace gates without toggling them | Gate blocks and their existing state |
+
+In single-player, open a world before changing Colony Map 2 in Config. While disabled, the map cannot be crafted and JEI hides both the item and its recipe.
+
+## Turning features off
+
+Deliveries already underway can finish. Re-enabling stock controls restores your saved reserves. Turning a feature off cannot undo completed actions such as crafting, recruitment or teleportation. Removing the addon can leave items that Minecraft no longer recognizes. See [Updating](Installation#updating).
+
+## Personal display preferences
+
+`minimumStockDisplayOrder` is a top-level list, outside `[blocks]`. It stores local row ordering by world/building/module and does not change supply priority. Leave it to the UI rather than editing its serialized entries manually.
+
+Under `[warehouseInventoryPreferences]`:
+
+| Key | Default | Meaning |
+|---|---|---|
+| `sort` | `"NAME"` | SSN order: `NAME`, `AMOUNT` or `MOD` |
+| `downwards` | `false` | Sorting direction |
+| `syncJeiSearch` | `false` | Synchronize the warehouse search with JEI |
+| `autoFocusSearch` | `true` | Focus the search when opening the inventory |
+
+See the [example configuration files](https://github.com/atomyxx/polished-minecolonies/tree/main/examples).

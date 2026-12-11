@@ -22,4 +22,15 @@ Do not install multiple addon versions together. MineColonies Compatibility and 
 
 Install flib and any other dependencies required by your version of SSN.
 
-Before updating, [back up your world and replace the old JAR](https://github.com/atomyxx/polished-minecolonies/blob/main/docs/MIGRATION.md).
+## Updating
+
+1. Stop Minecraft and the server. Back up your world and configuration files.
+2. Check the [requirements](Compatibility) for your Minecraft version.
+3. Replace the old addon JAR in `mods/`. Use the same version on the server and all clients.
+4. Start the game and check your settings under **Mods → Polished MineColonies → Config**.
+
+See [Configuration](Configuration#turning-features-off) before disabling features.
+
+## Restoring a backup
+
+Restore the world, configuration and mods from the same backup to return to an earlier version.

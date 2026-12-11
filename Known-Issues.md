@@ -1,7 +1,7 @@
 # Known issues
 
 - Manual TOML changes during play may be missed. Use stockconfig for the two stock flags; otherwise stop, edit and restart.
-- Install the addon on both server and clients for its full functionality.
+- If you cannot join a server, check the [client and server requirements](Compatibility#installation-sides).
 - History cannot recover events that were never recorded or reliably separate older ambiguous entries.
 - Brewing chains may be partly accepted if capacity runs out or recipes change concurrently. Inspect the learned recipes before retrying.
 - Full dedicated SSN gameplay, two-player interaction and long-running populated-colony behavior have not all been tested.
