@@ -1,5 +1,3 @@
-# Installation
-
 ## Minecraft 1.20.1
 
 Use Forge **47.4.0 or newer**. We recommend MineColonies **1.20.1-1.1.1318**, Structurize **1.0.826** and the other mods required by MineColonies. Check [Compatibility](Compatibility) before changing versions.

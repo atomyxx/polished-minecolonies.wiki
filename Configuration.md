@@ -1,5 +1,3 @@
-# Configuration
-
 Use **Mods → Polished MineColonies → Config** for the exposed feature checkboxes. Each tooltip explains the feature, client/server support and any additional mod requirements. The checkbox names describe features rather than internal block numbers.
 
 ## Files and authority

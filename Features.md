@@ -1,5 +1,3 @@
-# Features
-
 Settings are under **Mods → Polished MineColonies → Config**. Hover over a checkbox for its description and requirements. Client switches control the interface; server settings govern server-backed actions. See [Configuration](Configuration).
 
 ## Citizens and training

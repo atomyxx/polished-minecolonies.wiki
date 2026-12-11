@@ -1,5 +1,3 @@
-# Frequently asked questions
-
 ## Do I need MineColonies Compatibility or Tweaks?
 
 No. Polished MineColonies works independently of those addons. That does not certify every combination with them.

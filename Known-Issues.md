@@ -1,5 +1,3 @@
-# Known issues
-
 - Manual TOML changes during play may be missed. Use stockconfig for the two stock flags; otherwise stop, edit and restart.
 - If you cannot join a server, check the [client and server requirements](Compatibility#installation-sides).
 - History cannot recover events that were never recorded or reliably separate older ambiguous entries.

@@ -1,5 +1,3 @@
-# Compatibility
-
 Use Minecraft **1.20.1** and Forge.
 
 | Configuration | Checks |
