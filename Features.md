@@ -1,4 +1,4 @@
-Settings are under **Mods → Polished MineColonies → Config**. Hover over a checkbox for its description and requirements. Client switches control the interface; server settings govern server-backed actions. See [Configuration](Configuration).
+On both Minecraft 1.20.1 and 1.21.1, you can turn each feature on or off independently under **Mods → Polished MineColonies → Config**. Hover over a checkbox for its description and requirements. Client switches control the interface; server settings govern server-backed actions. See [Configuration](Configuration).
 
 ## Citizens and training
 
@@ -17,7 +17,7 @@ The original MineColonies Job page remains unchanged. History does not reconstru
 
 | Feature | What changes |
 |---|---|
-| Resource Scroll | Search the resource list or pin a side panel alongside other menus. Courier indicators and counts are shown |
+| Resource Scroll | Pin the list to the edge of the screen to find building materials while browsing a chest or rack. Delivery icons show how much is on the way |
 | Recipe teaching | Drag a finished JEI item to fill the teaching recipe, then confirm with Done. The alchemist supports potion bases and missing intermediate brewing steps |
 | Recipe order | Drag a recipe handle to move it; the list scrolls near its edges. Escape cancels a drag |
 | Minimum stock | Edit existing stack quantities, see item totals and drag entries into a personal display order |

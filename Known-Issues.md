@@ -8,7 +8,7 @@ The SSN integration may log an absent-class warning when SSN is not installed; s
 
 ## Reporting a problem
 
-Include Minecraft, Forge, MineColonies, addon and optional-mod versions; relevant settings; reproduction steps; expected and actual behavior. For UI problems, add a screenshot and GUI scale. For delivery problems, include item counts and whether a courier was already delivering.
+Include your Minecraft, Forge or NeoForge, MineColonies, addon and optional mod versions. List the relevant settings, steps to reproduce the problem and what you expected to happen. For UI problems, add a screenshot and GUI scale. For delivery problems, include item counts and whether a courier was already delivering.
 
 Attach relevant logs or crash reports after removing passwords, tokens, private addresses and personal filesystem details. Do not upload an entire world unless needed.
 

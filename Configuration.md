@@ -5,7 +5,8 @@ Use **Mods → Polished MineColonies → Config** for the exposed feature checkb
 | Location | Purpose |
 |---|---|
 | `config/polishedminecolonies-client.toml` | Personal interface preferences |
-| `<world>/serverconfig/polishedminecolonies-server.toml` | Server/world behavior; single-player uses this too |
+| `<world>/serverconfig/polishedminecolonies-server.toml` | Minecraft 1.20.1 (Forge) settings for this world |
+| `config/polishedminecolonies-server.toml` | Minecraft 1.21.1 (NeoForge) server settings. Check the `serverconfig/` folder in the world for a per-world override. |
 | `defaultconfigs/` | Defaults for newly created worlds, not a replacement for existing world settings |
 
 Server settings apply to all players in that world and take priority over clients. Hiding a client interface does not disable its server behavior. Some server settings are available only in the file.
